@@ -88,8 +88,8 @@ jobs:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
 
-      - name: Install Chromium for Playwright
-        run: npx playwright install --with-deps chromium
+      - name: Install Chromium headless shell for Playwright
+        run: npx playwright install --only-shell chromium
 
       - name: Run Playwright and axe-core checks
         run: npm run test:e2e
