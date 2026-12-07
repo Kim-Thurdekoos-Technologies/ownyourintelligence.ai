@@ -4,7 +4,7 @@ export const SITE = {
   description:
     'Own Your Intelligence publishes open essays and papers exploring why organizations and individuals should own and govern the intelligence they rely on.',
   productionUrl: 'https://ownyourintelligence.ai',
-  repoUrl: 'https://github.com/Kim-Thurdekoos-Technologies/ownyourintelligence.ai',
+  repoUrl: 'https://github.com/ownyourintelligence/ownyourintelligence.ai',
   repoBranch: 'main',
   whitepaperRepoUrl: 'https://github.com/openteams-ai/inthub-whitepaper',
   whitepaperPdfUrl:

@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { SITE } from '../../src/data/site.ts';
 
 const repoRoot = path.resolve(import.meta.dirname, '../..');
 
@@ -57,5 +58,9 @@ describe('documentation and governance synchronization', () => {
   it('keeps personal Cloudflare account_id out of public wrangler.jsonc', () => {
     const wranglerRaw = readFileSync(path.join(repoRoot, 'wrangler.jsonc'), 'utf8');
     expect(wranglerRaw).not.toMatch(/"account_id"\s*:/);
+  });
+
+  it('points SITE.repoUrl to the ownyourintelligence GitHub organization', () => {
+    expect(SITE.repoUrl).toBe('https://github.com/ownyourintelligence/ownyourintelligence.ai');
   });
 });

@@ -50,7 +50,7 @@ test('essay pages include an Edit this page on GitHub link', async ({ page }) =>
   await expect(editLink).toBeVisible();
   await expect(editLink).toHaveAttribute(
     'href',
-    'https://github.com/Kim-Thurdekoos-Technologies/ownyourintelligence.ai/edit/main/src/content/essays/welcome-to-own-your-intelligence.md',
+    'https://github.com/ownyourintelligence/ownyourintelligence.ai/edit/main/src/content/essays/welcome-to-own-your-intelligence.md',
   );
 });
 
