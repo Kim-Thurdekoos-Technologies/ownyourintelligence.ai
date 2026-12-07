@@ -4,7 +4,7 @@
 
 If you discover a security issue affecting `ownyourintelligence.ai` (for example a broken redirect, CSP bypass, XSS issue, or exposed credential), please **do not** open a public GitHub issue with exploit details.
 
-Instead, report it privately using [GitHub Private Vulnerability Reporting](https://github.com/Kim-Thurdekoos-Technologies/ownyourintelligence.ai/security/advisories/new) on this repository. We aim to acknowledge reports within two business days.
+Instead, report it privately using [GitHub Private Vulnerability Reporting](https://github.com/ownyourintelligence/ownyourintelligence.ai/security/advisories/new) on this repository. We aim to acknowledge reports within two business days.
 
 ## Security architecture of this repository
 

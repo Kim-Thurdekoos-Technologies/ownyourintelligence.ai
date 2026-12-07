@@ -7,7 +7,7 @@ This repository is a **public** open-source website maintained by multiple peopl
 - **Everything in this repository is public.** Never commit API tokens, personal Cloudflare account IDs (`account_id` must never appear in `wrangler.jsonc`), private internal links, email dumps, or unpublished confidential drafts.
 - **Zero cloud secrets in GitHub Actions.** CI in `.github/workflows/ci.yml` must never require Cloudflare credentials or run `wrangler deploy`. Production and preview deployments are handled exclusively by Cloudflare Workers Builds (native Git integration).
 - **Never widen CSP or drop security headers casually.** `public/_headers` enforces a strict Content Security Policy without `unsafe-inline` or `unsafe-eval`. Any change to `public/_headers` requires updating `tests/unit/headers-redirects.test.ts`, updating `src/pages/privacy.astro` if third-party data flows change, and explicit review from `@athurdekoos`.
-- **Analytics are release-gated.** Google Analytics 4 (`G-6TRQE31F9H`) renders only when `RELEASE_BUILD=1` and `SITE_URL` is a public HTTPS origin. Never inject third-party trackers into plain `npm run build`, local dev, CI, or PR preview builds.
+- **Analytics are release-gated.** Google Analytics 4 (`G-6TRQE31F9H`) renders only when `RELEASE_BUILD=1` and `SITE_URL` is a public HTTPS origin (or when `scripts/build.mjs` detects Cloudflare Workers Builds running on `main` via `WORKERS_CI=1` and `WORKERS_CI_BRANCH=main`). Never inject third-party trackers into local dev, CI, or PR preview builds.
 
 ## 2. Scope and ownership boundaries
 

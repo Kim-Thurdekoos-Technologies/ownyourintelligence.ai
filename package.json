@@ -10,7 +10,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "node scripts/build.mjs",
     "build:release": "RELEASE_BUILD=1 astro build && node scripts/verify-release.mjs",
     "preview": "astro preview",
     "lint": "eslint . && prettier --check .",
