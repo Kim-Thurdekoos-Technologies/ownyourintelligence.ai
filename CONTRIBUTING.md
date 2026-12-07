@@ -69,12 +69,30 @@ SITE_URL=https://ownyourintelligence.ai npm run build:release
 npm run test:e2e
 ```
 
+## Changing the look and feel
+
+You can redesign typography, colors, navigation, and page layouts through standard pull requests and inspect the rendered result on the live Cloudflare Workers preview URL before merging.
+
+| File or folder                            | What it controls                                                                                       |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `src/styles/global.css`                   | Color palette variables, typography, prose styling, and Tailwind CSS v4 entry point                    |
+| `src/components/`                         | Shared site chrome (`SiteHeader.astro`, `SiteFooter.astro`, `EditOnGitHub.astro`)                      |
+| `src/pages/`                              | Page templates and homepage layout (`index.astro`, `essays/`, `papers/`, `privacy.astro`, `404.astro`) |
+| `public/favicon.svg` and `public/images/` | Brand icon and static image assets                                                                     |
+| `src/layouts/BaseLayout.astro`            | Shared HTML `<head>`, canonical URLs, and release-gated GA4 (requires `@athurdekoos` review)           |
+
+### Visual and security rules to follow when restyling
+
+- **Self-host all fonts, styles, images, and scripts.** `public/_headers` enforces a strict Content Security Policy (`default-src 'self'; font-src 'self'; style-src 'self'; script-src 'self' https://www.googletagmanager.com`) with no `unsafe-inline` or `unsafe-eval`. External font CDNs (such as Google Fonts) and inline `<script>` or `<style>` blocks work in `npm run dev` locally but will be blocked by Cloudflare on live previews and production. Bundle custom fonts via npm (for example `@fontsource-variable/*`) or store them under `public/`.
+- **Keep element defaults inside `@layer base`.** Because this site uses Tailwind CSS v4, put base element rules in `src/styles/global.css` inside `@layer base { ... }` so Tailwind utility classes (`text-white`, `no-underline`, spacing) are never overridden.
+- **Keep WCAG 2.2 AA contrast and keyboard focus intact.** CI runs Playwright with axe-core across every route; preserve at least 4.5:1 text contrast, visible `:focus-visible` outlines, and underlined links inside body paragraphs.
+
 ## Reviews, previews, and merging
 
 - Every pull request runs automated GitHub Actions checks (`ci-ok`).
 - Branches created directly in this repository receive a live Cloudflare Workers Preview URL so reviewers can inspect rendered layout and links before merging. External fork PRs run full GitHub Actions CI checks without executing untrusted code inside the owner's Cloudflare account.
-- Content PRs (`src/content/`, `public/images/`, `public/_redirects`) require 1 approval from `@athurdekoos` or `@teoliphant`.
-- Site code, workflow, header, and deployment config PRs require approval from `@athurdekoos`.
+- Content and visual presentation PRs (`src/content/`, `src/styles/`, `src/components/`, `src/pages/`, `src/data/authors.json`, `public/images/`, `public/favicon.svg`, `public/_redirects`) require 1 approval from `@athurdekoos` or `@teoliphant`.
+- Core layout, CI workflow, security header, analytics, dependency, and deployment config PRs (`src/layouts/`, `src/lib/`, `.github/`, `wrangler.jsonc`, `public/_headers`, `public/ga-init.js`, `scripts/`, `astro.config.mjs`, `package.json`, `tests/`) require approval from `@athurdekoos`.
 - Pull requests are merged using **Squash and merge** so `main` stays clean and every landed commit carries a verified GitHub signature.
 
 ## Keep docs current
