@@ -80,8 +80,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for a step-by-step guide that works direc
 - Three repository rulesets protect `main` and release tags: `protect-main-history` (blocks branch deletion and force pushes with no bypasses), `protect-release-tags` (immutable `v*` tags), and `main-governance` (pull requests only, **Squash and merge**, `ci-ok` passing, stale approvals dismissed on new pushes, and review threads resolved).
 - Editorial maintainers belong to the `ownyourintelligence/editors` team (`Write` access), while org ownership and admin controls remain with `@athurdekoos`.
 - `.github/CODEOWNERS` splits approvals by path:
-  - Content changes (`src/content/`, `public/images/`, `public/_redirects`) can be approved by either `@athurdekoos` or `@teoliphant`.
-  - Site code, CI workflows, `wrangler.jsonc`, and `public/_headers` require approval from `@athurdekoos`.
+  - Content and visual presentation changes (`src/content/`, `src/styles/`, `src/components/`, `src/pages/`, `src/data/authors.json`, `public/images/`, `public/favicon.svg`, `public/_redirects`) can be approved by either `@athurdekoos` or `@teoliphant`.
+  - Core layout plumbing, CI workflows, security headers, analytics, dependencies, and deploy config (`src/layouts/`, `src/lib/`, `.github/`, `wrangler.jsonc`, `public/_headers`, `public/ga-init.js`, `scripts/`, `astro.config.mjs`, `package.json`, `tests/`) require approval from `@athurdekoos`.
 
 ## For AI agents
 
