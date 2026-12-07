@@ -1,0 +1,28 @@
+/**
+ * Cloudflare Workers configuration for ownyourintelligence.ai.
+ *
+ * Static-assets-only Worker: Astro compiles the site into `dist/` and
+ * Cloudflare serves those files directly from edge asset storage.
+ *
+ * Keep `account_id` out of this public file; Cloudflare Workers Builds
+ * binds the Worker to the owner's Cloudflare account in the dashboard.
+ *
+ * Before DNS cutover from the legacy Pages project, `workers_dev` stays true
+ * so the staging Worker URL is reachable. Flip `workers_dev` to false and add
+ * the custom domain route once ready to cut over `ownyourintelligence.ai`.
+ */
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ownyourintelligence-site",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+  },
+  "observability": {
+    "enabled": true,
+  },
+}

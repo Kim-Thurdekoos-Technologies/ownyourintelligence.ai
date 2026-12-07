@@ -1,0 +1,51 @@
+---
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import { SITE } from '../data/site.ts';
+import { GA4_INIT_PATH, GA4_LOADER_URL, shouldInjectAnalytics } from '../lib/analytics.ts';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  noindex?: boolean;
+}
+
+const { title, description = SITE.description, noindex = false } = Astro.props;
+const pageTitle = title === SITE.name ? title : `${title} — ${SITE.name}`;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
+const injectAnalytics = shouldInjectAnalytics(process.env.RELEASE_BUILD);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonicalUrl.href} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl.href} />
+    <meta name="twitter:card" content="summary" />
+    {injectAnalytics && (
+      <>
+        <script async src={GA4_LOADER_URL} />
+        <script defer src={GA4_INIT_PATH} />
+      </>
+    )}
+  </head>
+  <body>
+    <SiteHeader currentPath={Astro.url.pathname} />
+    <main id="main-content" class="mx-auto w-full max-w-4xl flex-1 px-6 py-12">
+      <slot />
+    </main>
+    <SiteFooter />
+  </body>
+</html>

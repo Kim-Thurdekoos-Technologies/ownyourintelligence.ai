@@ -1,0 +1,19 @@
+# Build outputs
+dist/
+.astro/
+
+# Dependencies
+node_modules/
+
+# Wrangler local state
+.wrangler/
+
+# Test and audit artifacts
+playwright-report/
+test-results/
+blob-report/
+
+# Environment and OS files
+.env
+.env.*
+.DS_Store

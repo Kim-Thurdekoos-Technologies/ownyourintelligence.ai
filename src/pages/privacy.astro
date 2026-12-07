@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { GA4_MEASUREMENT_ID } from '../lib/analytics.ts';
+---
+
+<BaseLayout
+  title="Privacy Notice"
+  description="How ownyourintelligence.ai handles visitor analytics and cookies."
+>
+  <article class="mx-auto max-w-3xl">
+    <h1 class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Privacy Notice</h1>
+    <p class="mt-3 text-sm text-slate-600">Last updated: December 7, 2026</p>
+
+    <div class="prose-article mt-8">
+      <p>
+        This website is a static editorial publication hosted on Cloudflare Workers. It does not
+        have user accounts, contact forms, or comment databases.
+      </p>
+
+      <h2>Analytics</h2>
+      <p>
+        Production pages on <code>ownyourintelligence.ai</code> load Google Analytics 4 (property ID{' '}
+        <code>{GA4_MEASUREMENT_ID}</code>) to measure aggregate page views, referrers, and reading
+        activity. Google Analytics sets first-party cookies (such as <code>_ga</code>) in your
+        browser and receives standard request metadata including page URL, referrer, browser type,
+        and approximate region.
+      </p>
+      <p>
+        Preview builds and local development builds do not load Google Analytics or make third-party
+        tracking requests. No advertising pixels or visitor de-anonymization scripts are loaded on
+        this site.
+      </p>
+
+      <h2>Infrastructure logs</h2>
+      <p>
+        Requests are served through Cloudflare's edge network, which processes IP addresses and
+        standard HTTP headers to deliver pages and protect against abuse.
+      </p>
+
+      <h2>Opting out</h2>
+      <p>
+        You can block Google Analytics using browser privacy settings, content blockers, or Google's{' '}
+        <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener noreferrer">
+          Analytics Opt-out Browser Add-on
+        </a>
+        . Every page on this site works without JavaScript and without cookies.
+      </p>
+    </div>
+  </article>
+</BaseLayout>

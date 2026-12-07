@@ -1,0 +1,111 @@
+# Zero-secret CI for ownyourintelligence.ai.
+# Runs on every pull request (including external forks) and push to main.
+# Exposes a single stable aggregator check named `ci-ok` for the main ruleset.
+# Previews and production deployments are handled natively by Cloudflare Workers Builds.
+
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Lint, typecheck, unit tests, and release build check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Audit dependencies
+        run: npm audit --audit-level=moderate
+
+      - name: Lint and format check
+        run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Run unit, posture, content, and doc-sync tests
+        run: npm test
+
+      - name: Build plain preview site
+        run: npm run build
+
+      - name: Audit internal links and redirects
+        run: npm run audit:links
+
+      - name: Verify release build and GA4 gate
+        env:
+          SITE_URL: https://ownyourintelligence.ai
+        run: npm run build:release
+
+      - name: Validate Wrangler static-asset config
+        run: npm run wrangler:check
+
+  e2e:
+    name: Browser and WCAG 2.2 AA accessibility tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Cache Playwright browser
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
+      - name: Install Chromium headless shell for Playwright
+        run: npx playwright install --only-shell chromium
+
+      - name: Run Playwright and axe-core checks
+        run: npm run test:e2e
+
+  # Single aggregator check required by the main branch ruleset.
+  # Keep the job id `ci-ok` and leave `name:` unset so the check context stays literally `ci-ok`.
+  ci-ok:
+    needs: [quality, e2e]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify required CI jobs succeeded
+        run: |
+          if [ "${{ needs.quality.result }}" != "success" ] || [ "${{ needs.e2e.result }}" != "success" ]; then
+            echo "Required checks failed: quality=${{ needs.quality.result }} e2e=${{ needs.e2e.result }}"
+            exit 1
+          fi
+          echo "All required checks passed."

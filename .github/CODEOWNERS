@@ -1,0 +1,27 @@
+# Code ownership rules for ownyourintelligence.ai
+# More specific rules below override the default fallback.
+
+# Default owner for all site code, configuration, and tooling.
+* @athurdekoos
+
+# Content paths: either Mia or Travis can approve content updates.
+/src/content/ @athurdekoos @teoliphant
+/src/data/authors.json @athurdekoos @teoliphant
+/public/images/ @athurdekoos @teoliphant
+/public/_redirects @athurdekoos @teoliphant
+
+# Infrastructure, CI, security headers, and build configuration: Mia only.
+/.github/ @athurdekoos
+/wrangler.jsonc @athurdekoos
+/public/_headers @athurdekoos
+/public/ga-init.js @athurdekoos
+/astro.config.mjs @athurdekoos
+/package.json @athurdekoos
+/package-lock.json @athurdekoos
+/scripts/ @athurdekoos
+/src/layouts/ @athurdekoos
+/src/components/ @athurdekoos
+/src/pages/ @athurdekoos
+/src/lib/ @athurdekoos
+/src/styles/ @athurdekoos
+/tests/ @athurdekoos

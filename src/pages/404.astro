@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page Not Found" description="The requested page could not be found." noindex>
+  <section class="mx-auto max-w-2xl py-12">
+    <p class="text-sm font-semibold tracking-wider text-blue-800 uppercase">404</p>
+    <h1 class="mt-2 text-3xl font-bold text-slate-900 sm:text-4xl">Page not found</h1>
+    <p class="mt-4 text-slate-700">
+      The page you requested does not exist on this site. You can browse all published essays and
+      papers or return to the homepage.
+    </p>
+    <div class="mt-6 flex flex-wrap gap-4 text-sm font-semibold">
+      <a href="/">Go to homepage</a>
+      <a href="/essays/">Browse essays</a>
+      <a href="/papers/">Browse papers</a>
+    </div>
+  </section>
+</BaseLayout>

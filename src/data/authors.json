@@ -1,0 +1,16 @@
+[
+  {
+    "slug": "travis-oliphant",
+    "name": "Travis Oliphant",
+    "role": "Founder and CEO, OpenTeams",
+    "bio": "Creator of NumPy and SciPy and co-founder of Anaconda, Quansight, and OpenTeams.",
+    "github": "https://github.com/teoliphant"
+  },
+  {
+    "slug": "mia-thurdekoos",
+    "name": "Mia Thurdekoos",
+    "role": "Site Maintainer",
+    "bio": "Technical program manager and maintainer of ownyourintelligence.ai.",
+    "github": "https://github.com/athurdekoos"
+  }
+]
