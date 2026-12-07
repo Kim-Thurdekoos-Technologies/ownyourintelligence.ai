@@ -1,0 +1,29 @@
+---
+import { SITE } from '../data/site.ts';
+---
+
+<footer class="mt-auto border-t border-slate-300 bg-white">
+  <div class="mx-auto flex max-w-4xl flex-col gap-4 px-6 py-8 text-sm text-slate-700 sm:flex-row sm:items-center sm:justify-between">
+    <div>
+      <p class="font-semibold text-slate-900">{SITE.name}</p>
+      <p class="mt-1 text-slate-600">
+        Code licensed under MIT. Essays and editorial content licensed under CC BY 4.0.
+      </p>
+    </div>
+    <ul class="flex flex-wrap items-center gap-5">
+      <li>
+        <a href="/privacy/">Privacy</a>
+      </li>
+      <li>
+        <a href={SITE.repoUrl} rel="noopener noreferrer">
+          Contribute on GitHub
+        </a>
+      </li>
+      <li>
+        <a href={SITE.whitepaperRepoUrl} rel="noopener noreferrer">
+          White Paper Repo
+        </a>
+      </li>
+    </ul>
+  </div>
+</footer>

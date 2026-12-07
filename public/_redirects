@@ -1,0 +1,7 @@
+# Preserve public whitepaper URLs from the previous ownyourintelligence.ai site.
+# Targets the canonical public GitHub Release asset in openteams-ai/inthub-whitepaper.
+/whitepaper https://github.com/openteams-ai/inthub-whitepaper/releases/latest/download/Intelligence_Hub_Whitepaper.pdf 301
+/whitepaper/ https://github.com/openteams-ai/inthub-whitepaper/releases/latest/download/Intelligence_Hub_Whitepaper.pdf 301
+/whitepaper/print https://github.com/openteams-ai/inthub-whitepaper/releases/latest/download/Intelligence_Hub_Whitepaper.pdf 301
+/whitepaper/print/ https://github.com/openteams-ai/inthub-whitepaper/releases/latest/download/Intelligence_Hub_Whitepaper.pdf 301
+/white-paper.pdf https://github.com/openteams-ai/inthub-whitepaper/releases/latest/download/Intelligence_Hub_Whitepaper.pdf 301

@@ -1,0 +1,122 @@
+---
+import { getCollection } from 'astro:content';
+import { SITE } from '../data/site.ts';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getAuthor } from '../lib/authors.ts';
+
+const essays = (await getCollection('essays', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.publishedDate.getTime() - a.data.publishedDate.getTime(),
+);
+
+const papers = (await getCollection('papers')).sort(
+  (a, b) => b.data.publishedDate.getTime() - a.data.publishedDate.getTime(),
+);
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    timeZone: 'UTC',
+  });
+---
+
+<BaseLayout title={SITE.name} description={SITE.description}>
+  <section class="border-b border-slate-300 pb-10">
+    <p class="text-sm font-semibold tracking-wider text-blue-800 uppercase">
+      Open Editorial Project
+    </p>
+    <h1 class="mt-3 text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
+      Own Your Intelligence
+    </h1>
+    <p class="mt-4 max-w-2xl text-lg text-slate-700">{SITE.tagline}</p>
+    <div class="mt-6 flex flex-wrap gap-3">
+      <a
+        href="/essays/"
+        class="inline-flex items-center rounded-md bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white no-underline hover:bg-blue-800 hover:text-white"
+      >
+        Read essays
+      </a>
+      <a
+        href="/whitepaper"
+        class="inline-flex items-center rounded-md border border-slate-400 bg-white px-4 py-2.5 text-sm font-semibold text-slate-900 no-underline hover:border-blue-700 hover:text-blue-800"
+      >
+        Read the White Paper (PDF)
+      </a>
+    </div>
+  </section>
+
+  <section class="mt-10" aria-labelledby="recent-essays-heading">
+    <div class="flex items-baseline justify-between gap-4">
+      <h2 id="recent-essays-heading" class="text-2xl font-bold text-slate-900">
+        Essays
+      </h2>
+      <a href="/essays/" class="text-sm font-medium">
+        All essays
+      </a>
+    </div>
+    <ul class="mt-5 grid gap-5">
+      {essays.slice(0, 5).map((essay) => {
+        const author = getAuthor(essay.data.author);
+        return (
+          <li class="rounded-lg border border-slate-300 bg-white p-6">
+            <p class="text-xs font-medium text-slate-600">
+              <time datetime={essay.data.publishedDate.toISOString()}>
+                {formatDate(essay.data.publishedDate)}
+              </time>{' '}
+              by {author.name}
+            </p>
+            <h3 class="mt-1.5 text-xl font-semibold text-slate-900">
+              <a href={`/essays/${essay.id}/`} class="no-underline hover:underline">
+                {essay.data.title}
+              </a>
+            </h3>
+            <p class="mt-2 text-slate-700">{essay.data.description}</p>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+
+  <section class="mt-12" aria-labelledby="papers-heading">
+    <div class="flex items-baseline justify-between gap-4">
+      <h2 id="papers-heading" class="text-2xl font-bold text-slate-900">
+        Papers
+      </h2>
+      <a href="/papers/" class="text-sm font-medium">
+        All papers
+      </a>
+    </div>
+    <ul class="mt-5 grid gap-5">
+      {papers.map((paper) => {
+        const authorNames = paper.data.authors.map((slug) => getAuthor(slug).name).join(', ');
+        return (
+          <li class="rounded-lg border border-slate-300 bg-white p-6">
+            <div class="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-600">
+              <span class="rounded bg-slate-100 px-2 py-0.5 text-slate-800">
+                {paper.data.status}
+              </span>
+              <time datetime={paper.data.publishedDate.toISOString()}>
+                {formatDate(paper.data.publishedDate)}
+              </time>
+              <span>by {authorNames}</span>
+            </div>
+            <h3 class="mt-2 text-xl font-semibold text-slate-900">
+              <a href={paper.data.externalUrl} rel="noopener noreferrer">
+                {paper.data.title}
+              </a>
+            </h3>
+            <p class="mt-2 text-slate-700">{paper.data.summary}</p>
+            {paper.data.repoUrl && (
+              <p class="mt-3 text-sm">
+                <a href={paper.data.repoUrl} rel="noopener noreferrer">
+                  View source repository on GitHub
+                </a>
+              </p>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+</BaseLayout>

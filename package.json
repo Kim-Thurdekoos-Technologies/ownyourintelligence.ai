@@ -1,0 +1,45 @@
+{
+  "name": "ownyourintelligence-ai",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Own Your Intelligence — public editorial website for ownyourintelligence.ai (Astro + Cloudflare Workers with Static Assets).",
+  "engines": {
+    "node": ">=22.23.4",
+    "npm": ">=9.6.5"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "build:release": "RELEASE_BUILD=1 astro build && node scripts/verify-release.mjs",
+    "preview": "astro preview",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "typecheck": "astro check",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "audit:links": "node scripts/audit-links.mjs",
+    "wrangler:check": "wrangler deploy --dry-run"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.7",
+    "@tailwindcss/vite": "4.3.5",
+    "astro": "7.4.14",
+    "tailwindcss": "4.3.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.65.2",
+    "@types/node": "24.0.0",
+    "eslint": "10.16.0",
+    "eslint-plugin-astro": "3.2.3",
+    "prettier": "3.10.2",
+    "prettier-plugin-astro": "1.1.2",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.75.0",
+    "vitest": "5.1.2",
+    "wrangler": "4.171.1"
+  }
+}

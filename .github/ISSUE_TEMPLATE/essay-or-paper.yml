@@ -1,0 +1,30 @@
+name: Propose an essay or paper link
+description: Suggest a new essay, paper entry, or editorial update for ownyourintelligence.ai.
+title: '[Content] '
+labels:
+  - content
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Content type
+      options:
+        - New essay
+        - New paper link
+        - Correction or update to existing content
+    validations:
+      required: true
+  - type: input
+    id: title
+    attributes:
+      label: Working title
+      placeholder: Short title of the essay or paper
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary and links
+      description: Explain what you want to add or update and include any public https:// links.
+    validations:
+      required: true

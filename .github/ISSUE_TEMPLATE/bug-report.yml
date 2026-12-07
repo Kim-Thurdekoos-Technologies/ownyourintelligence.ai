@@ -1,0 +1,25 @@
+name: Bug report
+description: Report a broken link, layout issue, accessibility problem, or build failure.
+title: '[Bug] '
+labels:
+  - bug
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Affected page or route
+      placeholder: https://ownyourintelligence.ai/essays/
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe what went wrong and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Browser or environment (optional)
+      placeholder: Safari on iOS, Firefox on macOS, Node 24, etc.
