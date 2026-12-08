@@ -20,7 +20,9 @@
   --accent: var(--ot-color-night-navy);
   --accent-hover: var(--ot-color-day-blue);
   --focus-ring: var(--ot-color-coral);
-  --font-brand: 'Inter Tight', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-brand:
+    'Inter Tight', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    sans-serif;
 }
 
 @layer base {
